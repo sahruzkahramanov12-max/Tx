@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070405">
+<title>TX Detailing — Студия детейлинга и тюнинга · Шымкент</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070405;
+  --card:#11090c;
+  --card-2:#190c11;
+  --line:#331620;
+  --red:#ff1736;
+  --red-dark:#9c061b;
+  --text:#ffffff;
+  --muted:#b39fa5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Montserrat',sans-serif;
+  line-height:1.45;
+  overflow-x:hidden;
+}
+
+/* Живое красное свечение на фоне */
+.ambient{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,23,54,.28) 0%, rgba(156,6,27,.08) 42%, transparent 72%),
+    radial-gradient(circle at 90% 65%, rgba(255,23,54,.14) 0%, transparent 45%);
+  animation:bgBreath 6s ease-in-out infinite alternate;
+}
+@keyframes bgBreath{
+  0%{opacity:.75;transform:scale(1)}
+  100%{opacity:1;transform:scale(1.06)}
+}
+
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none}
+
+.wrap{
+  position:relative;
+  z-index:2;
+  width:min(1180px,calc(100% - 28px));
+  margin:0 auto;
+}
+
+/* Шапка и Главное Меню */
+.header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(7,4,5,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-bar{
+  height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.logo-box{
+  width:38px;
+  height:38px;
+  border-radius:8px;
+  background:linear-gradient(135deg,#24090f,#0d0507);
+  border:1.5px solid var(--red);
+  box-shadow:0 0 18px rgba(255,23,54,.65);
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:15px;
+  letter-spacing:.04em;
+  flex-shrink:0;
+  animation:logoPulse 3s infinite ease-in-out;
+}
+.logo-box span{color:var(--red)}
+@keyframes logoPulse{
+  0%,100%{box-shadow:0 0 14px rgba(255,23,54,.55)}
+  50%{box-shadow:0 0 26px rgba(255,23,54,.95)}
+}
+.logo-info{min-width:0}
+.logo-title{
+  font-weight:900;
+  font-size:15px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.logo-title b{color:var(--red)}
+.logo-addr{
+  font-size:10px;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.desktop-nav{
+  display:flex;
+  gap:22px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+}
+.desktop-nav a{
+  position:relative;
+  padding:4px 0;
+  transition:color .2s;
+}
+.desktop-nav a:hover{color:#fff}
+.desktop-nav a::after{
+  content:"";
+  position:absolute;
+  left:0;bottom:0;
+  width:0;height:2px;
+  background:var(--red);
+  box-shadow:0 0 10px var(--red);
+  transition:width .25s;
+}
+.desktop-nav a:hover::after{width:100%}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.burger-btn{
+  display:none;
+  align-items:center;
+  gap:6px;
+  padding:9px 12px;
+  border-radius:7px;
+  background:var(--card-2);
+  border:1px solid rgba(255,23,54,.55);
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  transition:background .2s,box-shadow .2s;
+}
+.burger-btn:active{
+  background:var(--red);
+  box-shadow:0 0 18px var(--red);
+}
+
+/* Выпадающее меню */
+.nav-drawer{
+  max-height:0;
+  overflow:hidden;
+  background:rgba(13,6,9,.98);
+  border-bottom:0 solid var(--line);
+  transition:max-height .35s cubic-bezier(.22,1,.36,1);
+}
+.nav-drawer.open{
+  max-height:360px;
+  border-bottom-width:1px;
+}
+.nav-drawer a{
+  display:block;
+  padding:13px 16px;
+  font-size:14px;
+  font-weight:700;
+  border-top:1px solid rgba(255,255,255,.05);
+  transition:background .2s,padding-left .2s;
+}
+.nav-drawer a:hover,
+.nav-drawer a:active{
+  background:rgba(255,23,54,.18);
+  padding-left:22px;
+  color:var(--red);
+}
+
+/* Имбовые анимированные кнопки */
+.btn{
+  position:relative;
+  overflow:hidden;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:13px 20px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  transition:transform .2s,box-shadow .25s,border-color .2s;
+}
+.btn::after{
+  content:"";
+  position:absolute;
+  top:0;left:-140%;
+  width:70%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
+  transform:skewX(-25deg);
+  animation:btnSweep 3.4s infinite;
+}
+@keyframes btnSweep{
+  0%,55%{left:-140%}
+  100%{left:165%}
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+
+.btn-red{
+  background:linear-gradient(135deg,#ff1e3c 0%,#a1061b 100%);
+  border:1px solid rgba(255,110,130,.6);
+  color:#fff;
+  box-shadow:0 6px 24px rgba(255,23,54,.5);
+}
+.btn-red:hover{box-shadow:0 10px 36px rgba(255,23,54,.85)}
+
+.btn-dark{
+  background:rgba(25,12,17,.92);
+  border:1px solid rgba(255,23,54,.5);
+  color:#fff;
+  box-shadow:inset 0 0 18px rgba(255,23,54,.15);
+}
+.btn-dark:hover{
+  background:rgba(255,23,54,.18);
+  box-shadow:0 0 26px rgba(255,23,54,.4);
+}
+.btn svg{width:16px;height:16px;fill:currentColor;flex-shrink:0}
+
+/* Анимация появления блоков */
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.fade-1{animation:slideUp .6s ease both}
+.fade-2{animation:slideUp .6s .12s ease both}
+.fade-3{animation:slideUp .6s .24s ease both}
+
+/* Первый экран */
+.hero{
+  padding:28px 0 48px;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:28px;
+  align-items:center;
+}
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(255,23,54,.15);
+  border:1px solid rgba(255,23,54,.45);
+  font-size:11px;
+  font-weight:700;
+  color:#ff8596;
+}
+.dot-live{
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--red);
+  animation:ping 1.6s infinite;
+}
+@keyframes ping{
+  0%{box-shadow:0 0 0 0 rgba(255,23,54,.85)}
+  70%{box-shadow:0 0 0 10px rgba(255,23,54,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,23,54,0)}
+}
+
+h1{
+  font-size:clamp(28px,4.6vw,54px);
+  font-weight:900;
+  line-height:1.08;
+  text-transform:uppercase;
+  margin:14px 0;
+  letter-spacing:-.02em;
+}
+h1 span{
+  color:var(--red);
+  text-shadow:0 0 30px rgba(255,23,54,.65);
+}
+.hero-desc{
+  font-size:14px;
+  color:var(--muted);
+  margin-bottom:22px;
+  max-width:500px;
+}
+.hero-btns{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.stats-row{
+  margin-top:22px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.stat-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 12px;
+  transition:border-color .25s,transform .25s;
+}
+.stat-card:hover{
+  border-color:var(--red);
+  transform:translateY(-2px);
+}
+.stat-card small{
+  display:block;
+  font-size:10px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:2px;
+}
+.stat-card strong{
+  font-size:13px;
+  font-weight:800;
+}
+
+/* Витрина фото с неоновой рамкой */
+.hero-media{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  min-height:360px;
+  background:var(--card);
+  border:1.5px solid rgba(255,23,54,.6);
+  box-shadow:0 18px 48px rgba(0,0,0,.75),0 0 42px rgba(255,23,54,.28);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+.hero-media img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .8s ease;
+}
+.hero-media:hover img{transform:scale(1.05)}
+.hero-media::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(255,23,54,.35), transparent 55%),
+    linear-gradient(180deg, rgba(7,4,5,.05) 35%, rgba(7,4,5,.95) 100%);
+}
+.media-bar{
+  position:relative;
+  z-index:2;
+  padding:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:10px;
+  border-top:1px solid rgba(255,23,54,.35);
+}
+.media-bar span{
+  display:block;
+  font-size:10px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--red);
+  margin-bottom:3px;
+}
+.media-bar strong{font-size:13px;font-weight:700}
+.pill-red{
+  font-size:10px;
+  font-weight:800;
+  padding:5px 10px;
+  border-radius:5px;
+  background:rgba(255,23,54,.24);
+  border:1px solid rgba(255,23,54,.6);
+  box-shadow:0 0 18px rgba(255,23,54,.4);
+  white-space:nowrap;
+}
+
+/* Секции */
+.sec{
+  padding:48px 0;
+  border-bottom:1px solid var(--line);
+}
+.sec-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.tag{
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--red);
+  text-shadow:0 0 14px rgba(255,23,54,.55);
+}
+h2{
+  font-size:clamp(22px,3.5vw,36px);
+  font-weight:900;
+  text-transform:uppercase;
+  margin-top:4px;
+}
+
+/* Фильтр услуг */
+.filter-bar{display:flex;gap:7px;flex-wrap:wrap}
+.f-btn{
+  padding:8px 13px;
+  border-radius:6px;
+  background:var(--card);
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  transition:all .2s;
+}
+.f-btn:hover{border-color:var(--red);color:#fff}
+.f-btn.active{
+  background:linear-gradient(135deg,#ff1e3c,#a1061b);
+  border-color:var(--red);
+  color:#fff;
+  box-shadow:0 0 22px rgba(255,23,54,.5);
+}
+
+/* Список услуг */
+.srv-list{display:grid;gap:10px}
+.srv-item{
+  display:grid;
+  grid-template-columns:42px 1.15fr 1.35fr auto auto;
+  align-items:center;
+  gap:16px;
+  padding:16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:9px;
+  transition:border-color .25s,box-shadow .25s,transform .25s;
+}
+.srv-item:hover{
+  border-color:var(--red);
+  box-shadow:0 8px 28px rgba(255,23,54,.2);
+  transform:translateY(-2px);
+}
+.srv-item.hide{display:none}
+.srv-num{font-weight:900;font-size:15px;color:var(--red)}
+.srv-name{font-weight:800;font-size:15px;text-transform:uppercase}
+.srv-sub{display:block;font-size:11px;color:#ff8596;margin-top:2px}
+.srv-txt{font-size:13px;color:var(--muted)}
+.srv-cost{font-weight:800;font-size:14px;white-space:nowrap;text-align:right}
+.srv-go{
+  padding:9px 14px;
+  border-radius:6px;
+  background:rgba(255,23,54,.18);
+  border:1px solid rgba(255,23,54,.55);
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  white-space:nowrap;
+  transition:background .2s,box-shadow .2s;
+}
+.srv-go:hover{
+  background:var(--red);
+  box-shadow:0 0 20px rgba(255,23,54,.7);
+}
+
+/* 4 этапа */
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+.step{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:18px;
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.step:hover{
+  border-color:var(--red);
+  transform:translateY(-3px);
+  box-shadow:0 10px 26px rgba(255,23,54,.18);
+}
+.step b{
+  display:block;
+  font-size:22px;
+  font-weight:900;
+  color:var(--red);
+  text-shadow:0 0 16px rgba(255,23,54,.55);
+  margin-bottom:8px;
+}
+.step h3{font-size:14px;font-weight:800;text-transform:uppercase;margin-bottom:6px}
+.step p{font-size:12px;color:var(--muted)}
+
+/* Галерея */
+.gal{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.gal-box{
+  position:relative;
+  height:230px;
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:var(--card);
+  transition:border-color .3s,box-shadow .3s,transform .3s;
+}
+.gal-box:hover{
+  border-color:var(--red);
+  box-shadow:0 12px 34px rgba(255,23,54,.35);
+  transform:translateY(-3px);
+}
+.gal-box img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .6s ease;
+}
+.gal-box:hover img{transform:scale(1.08)}
+.gal-box::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 35%,rgba(7,4,5,.95) 100%);
+}
+.gal-cap{
+  position:absolute;
+  left:15px;right:15px;bottom:14px;
+  z-index:2;
+}
+.gal-cap span{
+  display:block;
+  font-size:10px;
+  font-weight:800;
+  text-transform:uppercase;
+  color:var(--red);
+}
+.gal-cap strong{font-size:14px}
+
+/* Студия и FAQ */
+.two-col{
+  display:grid;
+  grid-template-columns:.95fr 1.05fr;
+  gap:26px;
+  align-items:start;
+}
+.studio-box{
+  background:linear-gradient(160deg,var(--card-2),var(--card));
+  border:1px solid rgba(255,23,54,.5);
+  border-radius:10px;
+  padding:22px;
+  box-shadow:0 0 36px rgba(255,23,54,.16);
+}
+.studio-box h3{font-size:20px;font-weight:900;text-transform:uppercase;margin:6px 0 10px}
+.studio-box p{font-size:13px;color:var(--muted);margin-bottom:16px}
+.ul-red{list-style:none;display:grid;gap:10px}
+.ul-red li{display:flex;align-items:flex-start;gap:10px;font-size:13px}
+.ul-red li::before{
+  content:"";
+  width:8px;height:8px;
+  border-radius:2px;
+  background:var(--red);
+  box-shadow:0 0 10px var(--red);
+  margin-top:5px;
+  flex-shrink:0;
+}
+
+.faq{border-top:1px solid var(--line)}
+.faq-row{border-bottom:1px solid var(--line)}
+.faq-btn{
+  width:100%;
+  padding:15px 4px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  color:#fff;
+  font-size:14px;
+  font-weight:700;
+}
+.faq-btn i{font-style:normal;color:var(--red);font-size:20px;font-weight:900}
+.faq-ans{display:none;padding:0 4px 15px;font-size:13px;color:var(--muted)}
+.faq-row.open .faq-ans{display:block}
+
+/* Контакты */
+.contacts{padding:48px 0}
+.contact-card{
+  background:linear-gradient(135deg,#1a0a10 0%,#0c0608 100%);
+  border:1px solid rgba(255,23,54,.55);
+  border-radius:12px;
+  padding:26px;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:22px;
+  align-items:center;
+  box-shadow:0 0 46px rgba(255,23,54,.22);
+}
+.contact-card h2{margin:6px 0 14px}
+.c-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.c-item span{display:block;font-size:10px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.c-item strong{font-size:13px}
+.c-btns{display:grid;gap:9px}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:20px 0 84px;
+  font-size:12px;
+  color:var(--muted);
+}
+.foot-flex{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.foot-links{display:flex;gap:16px}
+.foot-links a:hover{color:var(--red)}
+
+/* Плавающая красная кнопка WhatsApp */
+.wa-float{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:60;
+  background:linear-gradient(135deg,#ff1e3c,#a1061b);
+  border:1px solid rgba(255,120,140,.7);
+  color:#fff;
+  font-size:12px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  padding:13px 18px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 8px 30px rgba(255,23,54,.65);
+  animation:waPulse 2.2s infinite ease-in-out;
+}
+.wa-float svg{width:18px;height:18px;fill:currentColor}
+@keyframes waPulse{
+  0%,100%{transform:translateY(0);box-shadow:0 8px 26px rgba(255,23,54,.55)}
+  50%{transform:translateY(-3px);box-shadow:0 12px 40px rgba(255,23,54,.95)}
+}
+
+@media(max-width:960px){
+  .desktop-nav{display:none}
+  .burger-btn{display:inline-flex}
+  .hero-grid,.two-col,.contact-card,.gal{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .hero-media{min-height:240px}
+  .srv-item{
+    grid-template-columns:1fr auto;
+    gap:8px 12px;
+    padding:14px;
+  }
+  .srv-num{display:none}
+  .srv-txt{grid-column:1 / -1}
+  .srv-cost{text-align:left}
+}
+@media(max-width:520px){
+  .header .btn{padding:9px 11px;font-size:11px}
+  .logo-title{font-size:14px}
+  .stat-card{padding:8px}
+  .stat-card small{font-size:9px}
+  .stat-card strong{font-size:11px}
+  .steps,.c-grid{grid-template-columns:1fr}
+  .contact-card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+
+<header class="header">
+  <div class="wrap header-bar">
+    <a class="logo" href="#top">
+      <div class="logo-box">T<span>X</span></div>
+      <div class="logo-info">
+        <div class="logo-title"><b>TX</b> DETAILING</div>
+        <div class="logo-addr">Шымкент · Калдаякова, 109</div>
+      </div>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="#top">Главная</a>
+      <a href="#services">Услуги</a>
+      <a href="#steps">Этапы</a>
+      <a href="#gallery">Работы</a>
+      <a href="#studio">Студия</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="header-right">
+      <button class="burger-btn" type="button" id="burgerBtn">☰ Меню</button>
+      <a class="btn btn-red" href="https://wa.me/77757994998?text=Здравствуйте%2C%20хочу%20записаться%20в%20TX%20Detailing." target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32"><path d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.4L3.4 28.7l6.45-1.69A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1a10.36 10.36 0 0 1-5.28-1.45l-.38-.23-3.83 1 1.02-3.73-.25-.39a10.38 10.38 0 1 1 8.72 4.8Zm5.7-7.78c-.31-.16-1.83-.9-2.12-1-.29-.1-.5-.16-.71.16-.21.31-.81 1-.99 1.2-.18.21-.36.24-.67.08-.31-.16-1.3-.48-2.48-1.52-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.71-.97-2.34-.25-.61-.51-.52-.71-.53h-.6c-.21 0-.55.08-.84.39-.29.31-1.1 1.08-1.1 2.63s1.13 3.05 1.28 3.26c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.51 1.8.65.76.24 1.45.2 2 .12.61-.09 1.83-.75 2.09-1.48.26-.73.26-1.35.18-1.48-.08-.13-.29-.21-.6-.37Z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <nav class="nav-drawer" id="navDrawer">
+    <a href="#top">Главная</a>
+    <a href="#services">Услуги и цены</a>
+    <a href="#steps">Как мы работаем</a>
+    <a href="#gallery">Эстетика детейлинга</a>
+    <a href="#studio">О студии</a>
+    <a href="#faq">Частые вопросы</a>
+    <a href="#contacts">Контакты и запись</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="status-pill fade-1">
+          <span class="dot-live"></span>
+          <span>Ежедневно 09:00–19:00 · Бокс открыт</span>
+        </div>
+        <h1 class="fade-2">Детейлинг, <span>плёнка</span> и тюнинг в Шымкенте</h1>
+        <p class="hero-desc fade-3">Защитная и тонировочная плёнка, керамика, полировка, комплексная мойка паром, шумоизоляция и перетяжка салона на ул. Калдаякова, 109.</p>
+        <div class="hero-btns fade-3">
+          <a class="btn btn-red" href="https://wa.me/77757994998?text=Здравствуйте%2C%20подскажите%20стоимость%20работ%20по%20моему%20авто." target="_blank" rel="noopener">
+            <svg viewBox="0 0 32 32"><path d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.4L3.4 28.7l6.45-1.69A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1a10.36 10.36 0 0 1-5.28-1.45l-.38-.23-3.83 1 1.02-3.73-.25-.39a10.38 10.38 0 1 1 8.72 4.8Zm5.7-7.78c-.31-.16-1.83-.9-2.12-1-.29-.1-.5-.16-.71.16-.21.31-.81 1-.99 1.2-.18.21-.36.24-.67.08-.31-.16-1.3-.48-2.48-1.52-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.71-.97-2.34-.25-.61-.51-.52-.71-.53h-.6c-.21 0-.55.08-.84.39-.29.31-1.1 1.08-1.1 2.63s1.13 3.05 1.28 3.26c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.51 1.8.65.76.24 1.45.2 2 .12.61-.09 1.83-.75 2.09-1.48.26-.73.26-1.35.18-1.48-.08-.13-.29-.21-.6-.37Z"/></svg>
+            <span>Записаться в WhatsApp</span>
+          </a>
+          <a class="btn btn-dark" href="#services">Прайс и услуги</a>
+        </div>
+
+        <div class="stats-row fade-3">
+          <div class="stat-card">
+            <small>Комплекс</small>
+            <strong>от 40 000 ₸</strong>
+          </div>
+          <div class="stat-card">
+            <small>Адрес</small>
+            <strong>Калдаякова, 109</strong>
+          </div>
+          <div class="stat-card">
+            <small>2ГИС</small>
+            <strong>23 отзыва</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media fade-2">
+        <img
+          src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=85"
+          alt="TX Detailing Shymkent"
+          onerror="this.src='https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=85';"
+        >
+        <div class="media-bar">
+          <div>
+            <span>TX Detailing Shymkent</span>
+            <strong>Детейлинг · Плёнка · Шумоизоляция</strong>
+          </div>
+          <div class="pill-red">Зал ожидания</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="tag">Направления и цены</div>
+          <h2>Услуги TX Detailing</h2>
+        </div>
+        <div class="filter-bar" id="filterBar">
+          <button class="f-btn active" type="button" data-cat="all">Все (06)</button>
+          <button class="f-btn" type="button" data-cat="detailing">Детейлинг</button>
+          <button class="f-btn" type="button" data-cat="film">Плёнка и керамика</button>
+          <button class="f-btn" type="button" data-cat="tuning">Тюнинг и салон</button>
+        </div>
+      </div>
+
+      <div class="srv-list" id="srvList">
+        <div class="srv-item" data-cat="detailing">
+          <div class="srv-num">01</div>
+          <div>
+            <div class="srv-name">Детейлинг-комплекс</div>
+            <span class="srv-sub">Детейлинг и мойка</span>
+          </div>
+          <div class="srv-txt">Комплексная мойка кузова, бережная мойка паром и глубокая химчистка салона.</div>
+          <div class="srv-cost">от 40 000 ₸</div>
+          <a class="srv-go" href="https://wa.me/77757994998?text=Здравствуйте%2C%20интересует%20детейлинг-комплекс." target="_blank" rel="noopener">Запись →</a>
+        </div>
+
+        <div class="srv-item" data-cat="film">
+          <div class="srv-num">02</div>
+          <div>
+            <div class="srv-name">Оклейка плёнкой</div>
+            <span class="srv-sub">Защита ЛКП</span>
+          </div>
+          <div class="srv-txt">Защитная антигравийная и тонировочная плёнка, работа с матовым покрытием.</div>
+          <div class="srv-cost">По классу авто</div>
+          <a class="srv-go" href="https://wa.me/77757994998?text=Здравствуйте%2C%20интересует%20оклейка%20плёнкой." target="_blank" rel="noopener">Цена →</a>
+        </div>
+
+        <div class="srv-item" data-cat="film">
+          <div class="srv-num">03</div>
+          <div>
+            <div class="srv-name">Керамика и полировка</div>
+            <span class="srv-sub">Глубокий глянец</span>
+          </div>
+          <div class="srv-txt">Восстановительная полировка кузова и фар, нанесение керамических составов.</div>
+          <div class="srv-cost">По классу авто</div>
+          <a class="srv-go" href="https://wa.me/77757994998?text=Здравствуйте%2C%20интересует%20керамика%20и%20полировка." target="_blank" rel="noopener">Цена →</a>
+        </div>
+
+        <div class="srv-item" data-cat="tuning">
+          <div class="srv-num">04</div>
+          <div>
+            <div class="srv-name">Шумоизоляция и перетяжка</div>
+            <span class="srv-sub">Комфорт салона</span>
+          </div>
+          <div class="srv-txt">Шумо- и теплоизоляция салона, перетяжка и локальный ремонт элементов интерьера.</div>
+          <div class="srv-cost">По объёму</div>
+          <a class="srv-go" href="https://wa.me/77757994998?text=Здравствуйте%2C%20интересует%20шумоизоляция%20или%20перетяжка%20салона." target="_blank" rel="noopener">Цена →</a>
+        </div>
+
+        <div class="srv-item" data-cat="tuning">
+          <div class="srv-num">05</div>
+          <div>
+            <div class="srv-name">Обвесы и стайлинг</div>
+            <span class="srv-sub">Внешний тюнинг</span>
+          </div>
+          <div class="srv-txt">Установка обвесов, спойлеров, хромирование и доработка элементов подвески.</div>
+          <div class="srv-cost">Индивидуально</div>
+          <a class="srv-go" href="https://wa.me/77757994998?text=Здравствуйте%2C%20интересует%20установка%20обвесов%20и%20тюнинг." target="_blank" rel="noopener">Цена →</a>
+        </div>
+
+        <div class="srv-item" data-cat="tuning">
+          <div class="srv-num">06</div>
+          <div>
+            <div class="srv-name">Автосвет, камеры и радары</div>
+            <span class="srv-sub">Дооснащение</span>
+          </div>
+          <div class="srv-txt">Установка ксенона, парковочных радаров и камер заднего вида под ключ.</div>
+          <div class="srv-cost">Индивидуально</div>
+          <a class="srv-go" href="https://wa.me/77757994998?text=Здравствуйте%2C%20интересует%20установка%20камер%2C%20парктроников%20или%20света." target="_blank" rel="noopener">Цена →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="tag">Процесс</div>
+          <h2>Как мы работаем</h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <b>01</b>
+          <h3>Осмотр и расчёт</h3>
+          <p>Оцениваем состояние ЛКП и салона, подбираем материалы и фиксируем цену до начала работ.</p>
+        </div>
+        <div class="step">
+          <b>02</b>
+          <h3>Подготовка кузова</h3>
+          <p>Двухфазная детейлинг-мойка, глубокая очистка лака и обезжиривание поверхностей.</p>
+        </div>
+        <div class="step">
+          <b>03</b>
+          <h3>Выполнение работ</h3>
+          <p>Полировка, оклейка плёнкой, керамика или тюнинг в чистом оборудованном боксе.</p>
+        </div>
+        <div class="step">
+          <b>04</b>
+          <h3>Выдача авто</h3>
+          <p>Проверяем результат при ярком свете и даём рекомендации по уходу за покрытием.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="tag">Визуал и детали</div>
+          <h2>Эстетика детейлинга</h2>
+        </div>
+      </div>
+      <div class="gal">
+        <div class="gal-box">
+          <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=85" alt="Полировка и керамика">
+          <div class="gal-cap">
+            <span>Защита и блеск</span>
+            <strong>Полировка и керамика ЛКП</strong>
+          </div>
+        </div>
+        <div class="gal-box">
+          <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=85" alt="Оклейка плёнкой">
+          <div class="gal-cap">
+            <span>Антигравийная защита</span>
+            <strong>Оклейка кузова и матовый лак</strong>
+          </div>
+        </div>
+        <div class="gal-box">
+          <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=85" alt="Салон и шумоизоляция">
+          <div class="gal-cap">
+            <span>Интерьер и комфорт</span>
+            <strong>Химчистка, шумоизоляция, салон</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="studio">
+    <div class="wrap two-col">
+      <div class="studio-box">
+        <div class="tag">О студии</div>
+        <h3>Оборудованный бокс на Калдаякова</h3>
+        <p>Принимаем повседневные авто, кроссоверы и спортивные седаны. Пока мастера работают с автомобилем, вы можете отдохнуть в зале ожидания.</p>
+        <ul class="ul-red">
+          <li>Работаем как с глянцевым, так и с матовым лакокрасочным покрытием</li>
+          <li>Полный цикл в одном боксе: от мойки паром до тюнинга и шумоизоляции</li>
+          <li>Предварительная запись без живой очереди по WhatsApp или телефону</li>
+          <li>Удобный заезд со стороны ул. Калдаякова и ул. Б. Алпысбаева</li>
+        </ul>
+      </div>
+
+      <div id="faq">
+        <div class="tag" style="margin-bottom:14px">Частые вопросы</div>
+        <div class="faq">
+          <div class="faq-row open">
+            <button class="faq-btn" type="button"><span>Работаете ли с матовым ЛКП и сложными кузовами?</span><i>−</i></button>
+            <div class="faq-ans">Да, используем специальные составы для матовых покрытий, полируем глянцевый лак и оклеиваем зоны риска защитной плёнкой.</div>
+          </div>
+          <div class="faq-row">
+            <button class="faq-btn" type="button"><span>Можно ли подождать автомобиль на месте?</span><i>+</i></button>
+            <div class="faq-ans">Да, в студии оборудован зал ожидания для клиентов. Для длительных работ заранее согласовываем время сдачи авто.</div>
+          </div>
+          <div class="faq-row">
+            <button class="faq-btn" type="button"><span>Как быстро узнать точную цену на мой автомобиль?</span><i>+</i></button>
+            <div class="faq-ans">Напишите марку, модель и нужную услугу в WhatsApp (+7 775 799-49-98) — мастер сразу рассчитает стоимость и предложит свободное время.</div>
+          </div>
+          <div class="faq-row">
+            <button class="faq-btn" type="button"><span>Делаете ли полировку фар и установку камер?</span><i>+</i></button>
+            <div class="faq-ans">Да, выполняем полировку оптики, установку камер заднего вида, парктроников, автосвета и внешнего тюнинга.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacts" id="contacts">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <div class="tag">Контакты и запись</div>
+          <h2>TX Detailing Shymkent</h2>
+          <div class="c-grid">
+            <div class="c-item"><span>Адрес студии</span><strong>Шымкент, ул. Калдаякова, 109 (Туран)</strong></div>
+            <div class="c-item"><span>Телефон / WhatsApp</span><strong>+7 (775) 799-49-98</strong></div>
+            <div class="c-item"><span>Время работы</span><strong>Ежедневно 09:00 – 19:00</strong></div>
+            <div class="c-item"><span>Ориентир</span><strong>Остановка ул. Б. Алпысбаева (1 мин)</strong></div>
+          </div>
+        </div>
+        <div class="c-btns">
+          <a class="btn btn-red" href="https://wa.me/77757994998?text=Здравствуйте%2C%20хочу%20записаться%20в%20TX%20Detailing." target="_blank" rel="noopener">
+            <svg viewBox="0 0 32 32"><path d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.4L3.4 28.7l6.45-1.69A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1a10.36 10.36 0 0 1-5.28-1.45l-.38-.23-3.83 1 1.02-3.73-.25-.39a10.38 10.38 0 1 1 8.72 4.8Zm5.7-7.78c-.31-.16-1.83-.9-2.12-1-.29-.1-.5-.16-.71.16-.21.31-.81 1-.99 1.2-.18.21-.36.24-.67.08-.31-.16-1.3-.48-2.48-1.52-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.71-.97-2.34-.25-.61-.51-.52-.71-.53h-.6c-.21 0-.55.08-.84.39-.29.31-1.1 1.08-1.1 2.63s1.13 3.05 1.28 3.26c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.51 1.8.65.76.24 1.45.2 2 .12.61-.09 1.83-.75 2.09-1.48.26-.73.26-1.35.18-1.48-.08-.13-.29-.21-.6-.37Z"/></svg>
+            <span>Написать в WhatsApp</span>
+          </a>
+          <a class="btn btn-dark" href="tel:+77757994998">Позвонить +7 775 799-49-98</a>
+          <button class="btn btn-dark" type="button" id="copyBtn">Скопировать адрес</button>
+          <a class="btn btn-dark" href="https://2gis.kz/shymkent/search/TX%20Detailing" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-flex">
+    <span>© 2026 TX Detailing · Шымкент, ул. Калдаякова, 109</span>
+    <div class="foot-links">
+      <a href="https://www.tiktok.com/@tx_detailing" target="_blank" rel="noopener">TikTok @tx_detailing</a>
+      <a href="https://2gis.kz/shymkent/search/TX%20Detailing" target="_blank" rel="noopener">2ГИС</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/77757994998?text=Здравствуйте%2C%20хочу%20узнать%20стоимость%20услуг%20в%20TX%20Detailing." target="_blank" rel="noopener">
+  <svg viewBox="0 0 32 32"><path d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.4L3.4 28.7l6.45-1.69A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1a10.36 10.36 0 0 1-5.28-1.45l-.38-.23-3.83 1 1.02-3.73-.25-.39a10.38 10.38 0 1 1 8.72 4.8Zm5.7-7.78c-.31-.16-1.83-.9-2.12-1-.29-.1-.5-.16-.71.16-.21.31-.81 1-.99 1.2-.18.21-.36.24-.67.08-.31-.16-1.3-.48-2.48-1.52-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.71-.97-2.34-.25-.61-.51-.52-.71-.53h-.6c-.21 0-.55.08-.84.39-.29.31-1.1 1.08-1.1 2.63s1.13 3.05 1.28 3.26c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.51 1.8.65.76.24 1.45.2 2 .12.61-.09 1.83-.75 2.09-1.48.26-.73.26-1.35.18-1.48-.08-.13-.29-.21-.6-.37Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script>
+const burgerBtn = document.getElementById('burgerBtn');
+const navDrawer = document.getElementById('navDrawer');
+burgerBtn.addEventListener('click', () => {
+  navDrawer.classList.toggle('open');
+});
+navDrawer.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => navDrawer.classList.remove('open'));
+});
+
+document.querySelectorAll('.f-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.srv-item').forEach(item => {
+      item.classList.toggle('hide', cat !== 'all' && item.dataset.cat !== cat);
+    });
+  });
+});
+
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const row = btn.parentElement;
+    const wasOpen = row.classList.contains('open');
+    document.querySelectorAll('.faq-row').forEach(r => {
+      r.classList.remove('open');
+      r.querySelector('i').textContent = '+';
+    });
+    if (!wasOpen) {
+      row.classList.add('open');
+      btn.querySelector('i').textContent = '−';
+    }
+  });
+});
+
+document.getElementById('copyBtn').addEventListener('click', function() {
+  if (navigator.clipboard) navigator.clipboard.writeText('Шымкент, ул. Калдаякова, 109 (TX Detailing)');
+  this.textContent = 'Скопировано ✓';
+  setTimeout(() => { this.textContent = 'Скопировать адрес'; }, 2000);
+});
+</script>
+</body>
+</html>
